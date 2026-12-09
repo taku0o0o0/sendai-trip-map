@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>仙台旅行MAP</title>
+<meta name="theme-color" content="#A42025">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{--red:#A42025;--ink:#231815;--gray:#7F7F7F;--line:#e3e0de;--bg:#fff;--soft:#f5f3f2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:flex;height:100%;height:100dvh}
+#side{width:400px;flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fff;z-index:2}
+#map{flex:1;min-width:0}
+header{background:var(--red);color:#fff;padding:12px 14px 10px}
+.brand{display:inline-block;border:1.5px solid #fff;padding:4px 10px 3px;font-weight:900;font-size:20px;letter-spacing:.06em}
+.brand small{font-size:11px;font-weight:700;margin-left:6px;letter-spacing:.1em}
+.trip{font-size:12px;margin-top:6px;opacity:.95;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.trip button{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:3px;padding:2px 8px;font-size:12px;cursor:pointer}
+nav{display:flex;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;padding:10px 0 9px;font-weight:800;font-size:14px;cursor:pointer;color:var(--gray);border-bottom:3px solid transparent;display:flex;gap:5px;align-items:center;justify-content:center}
+nav button.on{color:var(--ink);border-bottom-color:var(--red)}
+nav .cnt{font-size:11px;background:var(--ink);color:#fff;border-radius:9px;padding:0 6px;font-weight:700}
+.pane{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:none}
+.pane.on{display:block}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+/* filters */
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.chip{display:flex;gap:4px;align-items:center;border:1.5px solid var(--ink);background:#fff;border-radius:16px;padding:3px 10px 3px 7px;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip.off{border-color:var(--line);color:#aaa}
+.chip.on{background:var(--ink);color:#fff}
+.search{padding:10px 12px 0;display:flex;gap:6px}
+.search input{flex:1;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;min-width:0}
+.search button{border:1.5px solid var(--ink);background:#fff;border-radius:6px;padding:0 10px;cursor:pointer}
+.sub{display:flex;gap:6px;align-items:center;padding:8px 12px;font-size:12px;color:var(--gray)}
+.sub select{border:1px solid var(--line);border-radius:4px;padding:2px 4px;font-size:12px}
+/* list items */
+.item{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.item:hover{background:var(--soft)}
+.badge{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.item .t{font-weight:800;font-size:14.5px;line-height:1.35}
+.item .m{font-size:12px;color:var(--gray);margin-top:2px;line-height:1.45}
+.item .r{margin-left:auto;text-align:right;font-size:11.5px;color:var(--gray);white-space:nowrap;flex:none}
+.tag{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:4px;line-height:16px}
+.tag.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;font-size:11px;font-weight:900;margin-right:4px;vertical-align:1px}
+.pk.free{background:var(--ink);color:#fff}
+.pk.paid{border:1.5px solid var(--ink);color:var(--ink)}
+.pk.q,.pk.none{border:1.5px dashed var(--gray);color:var(--gray)}
+.sec{padding:14px 12px 6px;font-weight:900;font-size:13px;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.sec .date{background:var(--red);color:#fff;padding:2px 9px;outline:1.5px solid #fff;outline-offset:-4px;font-size:15px}
+.sec .date sup{font-size:10px;vertical-align:5px}
+.dow{display:inline-flex;width:17px;height:17px;border-radius:50%;background:#fff;color:var(--red);font-size:10.5px;align-items:center;justify-content:center;margin-left:2px;vertical-align:1px}
+.sec .line{flex:1;height:1px;background:var(--line)}
+/* plan */
+.plan{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:flex-start}
+.plan .ck{width:24px;height:24px;border:2px solid var(--ink);border-radius:4px;background:#fff;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.plan.done .ck{background:var(--ink);color:#fff}
+.plan.done .t{text-decoration:line-through;color:var(--gray)}
+.plan .t{font-weight:800;font-size:15px}
+.plan .tm{font-weight:900;font-size:13px;color:var(--red);margin-right:6px}
+.plan .acts{margin-left:auto;display:flex;gap:2px;flex:none}
+.iconbtn{border:0;background:none;padding:5px;cursor:pointer;border-radius:4px;color:var(--ink);display:inline-flex}
+.iconbtn:hover{background:var(--soft)}
+.addbar{padding:12px;display:flex;gap:8px;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:1}
+.btn{border:1.5px solid var(--ink);background:#fff;border-radius:6px;padding:8px 12px;font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;justify-content:center}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{padding:4px 9px;font-size:12px}
+.note{font-size:12px;color:var(--gray);padding:10px 12px;line-height:1.6}
+.legend{background:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:11.5px;line-height:1.9}
+.legend div{display:flex;gap:6px;align-items:center}
+/* map pins */
+.pin{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.4);position:relative}
+.pin .ico{width:16px;height:16px}
+.pin.got::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23231815' stroke-width='4'/%3E%3C/svg%3E");background-size:9px;background-position:center;background-repeat:no-repeat}
+.pin .p{position:absolute;left:-4px;bottom:-4px;width:14px;height:14px;border-radius:3px;font-size:9.5px;font-weight:900;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.pin .p.free{background:var(--ink);color:#fff}
+.ppin{min-width:26px;height:26px;padding:0 6px;background:var(--red);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;outline:1.5px solid #fff;outline-offset:-4px;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ppin.done{background:var(--gray)}
+.hotel{width:32px;height:32px;background:var(--ink);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.me{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35)}
+.leaflet-popup-content{margin:12px 14px;min-width:230px;font-size:13px;line-height:1.55}
+.pop h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.pop .cat{font-size:11px;font-weight:800;color:var(--gray);letter-spacing:.05em}
+.pop .row{display:flex;gap:6px;margin-top:5px;align-items:flex-start}
+.pop .row .ico{width:15px;height:15px;margin-top:2px;color:var(--gray)}
+.pop .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pop a.btn{text-decoration:none;color:var(--ink)}
+.pop a.btn.pri{color:#fff}
+.mapbtn{position:absolute;z-index:500;right:10px;background:#fff;border:0;border-radius:6px;width:40px;height:40px;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#locbtn{bottom:24px}
+#pickbar{position:absolute;z-index:600;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:6px;font-size:13px;font-weight:700;display:none;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#pickbar button{background:#fff;color:var(--ink);border:0;border-radius:4px;padding:3px 9px;font-weight:800;cursor:pointer}
+#mapwrap{position:relative;flex:1;min-width:0;display:flex}
+/* dialog */
+dialog{border:0;border-radius:10px;padding:0;width:min(440px,94vw);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dlg h2{margin:0;background:var(--red);color:#fff;font-size:16px;padding:12px 16px;font-weight:900}
+.dlg .body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.dlg label{font-size:12px;font-weight:800;color:var(--gray);display:flex;flex-direction:column;gap:4px}
+.dlg input,.dlg select,.dlg textarea{border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;font-size:15px;color:var(--ink);width:100%}
+.dlg .two{display:flex;gap:8px}.dlg .two>*{flex:1}
+.dlg .foot{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 14px}
+.locrow{display:flex;gap:6px;align-items:center;font-size:13px}
+.locrow span{flex:1;color:var(--ink);font-weight:700}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:6px;font-size:13px;font-weight:700;z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.sr{background:#fff;border:1.5px solid var(--line);border-top:0;border-radius:0 0 6px 6px;margin:0 12px;max-height:220px;overflow:auto}
+.sr div{padding:7px 10px;font-size:13px;cursor:pointer;border-top:1px solid var(--line)}
+.sr div:hover{background:var(--soft)}
+@media (max-width:760px){
+  #app{flex-direction:column-reverse}
+  #side{width:auto;height:52%;border-right:0;border-top:1px solid var(--line)}
+  #side.min{height:auto}
+  #side.min .pane,#side.min .chips,#side.min .search,#side.min .sub{display:none!important}
+  header{padding:8px 12px 7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{font-size:16px}.trip{margin-top:0}
+  #mapwrap{flex:1}
+}
+@media (min-width:761px){#togglebtn{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <header>
+      <span class="brand">仙台旅行MAP<small>SENDAI</small></span>
+      <div class="trip"><span id="tripLabel">日程 未定</span><button id="tripBtn">日程・宿</button><button id="togglebtn">一覧を閉じる</button></div>
+    </header>
+    <nav>
+      <button data-tab="plan" class="on"><svg class="ico"><use href="#i-flag"/></svg>予定<span class="cnt" id="planCnt">0</span></button>
+      <button data-tab="spot"><svg class="ico"><use href="#i-pin"/></svg>スポット</button>
+      <button data-tab="park"><svg class="ico"><use href="#i-p"/></svg>駐車場</button>
+      <button data-tab="stamp"><svg class="ico"><use href="#i-stamp"/></svg>御朱印</button>
+    </nav>
+    <section class="pane on" id="pane-plan"></section>
+    <section class="pane" id="pane-spot">
+      <div class="search"><input id="q" placeholder="スポット名で絞り込み／地名で検索"><button id="qgo" title="地名を検索"><svg class="ico"><use href="#i-search"/></svg></button></div>
+      <div class="sr" id="sr" hidden></div>
+      <div class="chips" id="chips"></div>
+      <div class="sub">並び順 <select id="sort"><option value="cat">カテゴリ</option><option value="near">地図の中心から近い順</option><option value="hotel">宿から近い順</option></select></div>
+      <div id="spotList"></div>
+    </section>
+    <section class="pane" id="pane-park"></section>
+    <section class="pane" id="pane-stamp"></section>
+  </aside>
+  <div id="mapwrap">
+    <div id="map"></div>
+    <button class="mapbtn" id="locbtn" title="現在地"><svg class="ico"><use href="#i-loc"/></svg></button>
+    <div id="pickbar"><span>地図をタップして場所を選んでください</span><button id="pickCancel">やめる</button></div>
+  </div>
+</div>
+
+<dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm"></form></dialog>
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-fish" viewBox="0 0 24 24"><path d="M2.5 12c3.2-5 9.5-6.2 14.3-2.2L21 6.8v10.4l-4.2-3C12 18.2 5.7 17 2.5 12z"/><circle cx="7.3" cy="11" r=".9" fill="currentColor"/></symbol>
+ <symbol id="i-torii" viewBox="0 0 24 24"><path d="M2.5 5.5c6 1 13 1 19 0M4.5 9.5h15M7 6.8V21M17 6.8V21M12 7v2.5"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></symbol>
+ <symbol id="i-view" viewBox="0 0 24 24"><path d="M2.5 19.5l6.5-10 4.5 6.5 2.5-3.5 5.5 7z"/><circle cx="17" cy="6" r="2"/></symbol>
+ <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11.5h18a9 8 0 0 1-18 0zM8 4l1.5 7.5M13 3.5l-1 8"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3.5h12l-2.5 4.5L17 12.5H5"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-p" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 17V7.5h3.3a2.8 2.8 0 0 1 0 5.6H9.5"/></symbol>
+ <symbol id="i-stamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 9.5h8M8 13h8M12 9.5V17"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+ <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3.5 11L20.5 3.5 13 20.5l-2-7.5z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2-5h12l2 5v4.5zM4 12h16M7 16.5V19M17 16.5V19"/><circle cx="8" cy="14.3" r=".8" fill="currentColor"/><circle cx="16" cy="14.3" r=".8" fill="currentColor"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+</svg>
+
+<script id="spot-data" type="application/json">[{"id": "m-shiogama", "c": "market", "n": "塩釜水産物仲卸市場", "lat": 38.326683, "lng": 141.043839, "a": "塩竈市新浜町1-20-74", "d": "マグロで有名な仲卸市場。買った刺身をのせる「マイ海鮮丼」が定番。", "h": "早朝〜昼過ぎ／水曜休みが多い（要確認）", "pf": "free", "p": "無料駐車場あり（大型）。土日は朝から混む"}, {"id": "m-asaichi", "c": "market", "n": "仙台朝市", "lat": 38.258904, "lng": 140.878937, "a": "仙台市青葉区中央3-8-5", "d": "仙台駅から徒歩5分の市場通り。食べ歩き・コロッケ・海産物。", "h": "朝〜夕方／日祝休みの店が多い", "pf": "paid", "p": "専用駐車場なし。周辺コインパーキング（駅前で高め）"}, {"id": "m-mori", "c": "market", "n": "杜の市場（仙台市中央卸売市場 場外）", "lat": 38.255554, "lng": 140.933517, "a": "仙台市若林区卸町5-2-6", "d": "中央卸売市場の場外。鮮魚・食堂・寿司。", "h": "朝〜昼中心／水曜・日曜休みあり（要確認）", "pf": "free", "p": "無料駐車場あり"}, {"id": "m-matsushima", "c": "market", "n": "松島さかな市場", "lat": 38.372082, "lng": 141.063568, "a": "宮城郡松島町松島字普賢堂4-10", "d": "焼き牡蠣・海鮮丼。冬（10〜3月頃）は牡蠣のシーズン。牡蠣グッズ探しにも。", "h": "朝〜夕方", "pf": "free", "p": "無料駐車場あり"}, {"id": "m-yuriage", "c": "market", "n": "ゆりあげ港朝市", "lat": 38.169567, "lng": 140.95343, "a": "名取市閖上東3-5-1", "d": "日曜・祝日の朝だけ開く朝市。海鮮・焼き物・食べ歩き。", "h": "日曜・祝日の早朝〜午前", "pf": "free", "p": "無料駐車場あり（朝は混む）"}, {"id": "s-marinegate", "c": "shop", "n": "マリンゲート塩釜", "lat": 38.315617, "lng": 141.020065, "a": "塩竈市海岸通1-1", "d": "松島遊覧船の発着所。土産店・食事処あり。牡蠣ストラップ探しの候補。", "h": "", "pf": "paid", "p": "有料駐車場あり（利用で割引の場合あり）"}, {"id": "t-castle", "c": "sight", "n": "仙台城跡（青葉城址）", "lat": 38.2526, "lng": 140.8562, "a": "仙台市青葉区川内1", "d": "伊達政宗騎馬像と仙台市街の眺望。夜景もきれい。", "h": "", "pf": "paid", "p": "有料駐車場あり（台数少なめ・休日は待ちあり）"}, {"id": "t-pageant", "c": "sight", "n": "SENDAI光のページェント（定禅寺通）", "lat": 38.2655, "lng": 140.8705, "a": "仙台市青葉区 定禅寺通", "d": "12月のケヤキ並木イルミネーション。旅行が12月ならぜひ（開催期間・点灯時間は公式で確認）。", "h": "12月・夕方〜夜", "pf": "paid", "p": "周辺は大混雑。勾当台公園周辺の有料Pか、離れた所に停めて地下鉄が楽"}, {"id": "t-aquarium", "c": "sight", "n": "仙台うみの杜水族館", "lat": 38.2685, "lng": 140.9815, "a": "仙台市宮城野区中野4-6", "d": "三陸の海がテーマの水族館。", "h": "", "pf": "paid", "p": "有料駐車場あり"}, {"id": "t-zuihoden", "c": "sight", "n": "瑞鳳殿", "lat": 38.250931, "lng": 140.866318, "a": "仙台市青葉区霊屋下23-2", "d": "伊達政宗の霊屋。極彩色の桃山建築。", "h": "", "pf": "?", "p": "参拝者用駐車場あり（料金・台数は要確認）"}, {"id": "t-tagajo", "c": "sight", "n": "多賀城跡", "lat": 38.305618, "lng": 140.988541, "a": "多賀城市市川字城前", "d": "古代東北の政庁跡。南門が復元。", "h": "", "pf": "free", "p": "無料駐車場あり"}, {"id": "t-otaki", "c": "sight", "n": "秋保大滝", "lat": 38.314266, "lng": 140.564575, "a": "仙台市太白区秋保町馬場字滝原", "d": "日本の滝百選。秋保温泉からさらに奥。冬は路面凍結注意。", "h": "", "pf": "free", "p": "無料駐車場あり"}, {"id": "t-godaido", "c": "sight", "n": "松島 五大堂・海岸", "lat": 38.3698, "lng": 141.0646, "a": "宮城郡松島町松島字町内111", "d": "日本三景・松島。遊覧船、福浦橋なども歩いて回れる。", "h": "", "pf": "paid", "p": "海岸沿いに町営・民間の有料駐車場が多数"}, {"id": "f-gyutan", "c": "food", "n": "仙台駅 牛たん通り・すし通り", "lat": 38.2601, "lng": 140.8822, "a": "仙台市青葉区中央1-1-1 仙台駅3F", "d": "牛たん有名店が並ぶ。ずんだシェイクも駅で。", "h": "", "pf": "paid", "p": "駅周辺の有料P（エスパル提携など）"}, {"id": "g-osaki", "c": "goshuin", "n": "大崎八幡宮", "lat": 38.272675, "lng": 140.845032, "a": "仙台市青葉区八幡4-6-1", "d": "国宝の社殿。伊達政宗が造営。", "h": "御朱印 日中（時間は要確認）", "pf": "free", "p": "無料駐車場あり"}, {"id": "g-toshogu", "c": "goshuin", "n": "仙台東照宮", "lat": 38.277855, "lng": 140.884949, "a": "仙台市青葉区東照宮2-1-1", "d": "徳川家康を祀る。石鳥居・唐門は重要文化財。", "h": "", "pf": "free", "p": "駐車場あり"}, {"id": "g-aoba", "c": "goshuin", "n": "青葉神社", "lat": 38.28252, "lng": 140.862854, "a": "仙台市青葉区青葉町7-1", "d": "伊達政宗を祀る神社。", "h": "", "pf": "?", "p": "駐車場は要確認"}, {"id": "g-rinnoji", "c": "goshuin", "n": "輪王寺", "lat": 38.283421, "lng": 140.859222, "a": "仙台市青葉区北山1-14-1", "d": "伊達家ゆかりの禅寺。庭園と三重塔。", "h": "", "pf": "?", "p": "駐車場あり（要確認）"}, {"id": "g-gokoku", "c": "goshuin", "n": "宮城縣護國神社", "lat": 38.253, "lng": 140.8558, "a": "仙台市青葉区川内1 仙台城本丸跡", "d": "仙台城跡の本丸に鎮座。城跡観光とセットで。", "h": "", "pf": "paid", "p": "仙台城跡の有料駐車場"}, {"id": "g-tsutsujigaoka", "c": "goshuin", "n": "榴岡天満宮", "lat": 38.261349, "lng": 140.891953, "a": "仙台市宮城野区榴ケ岡105-3", "d": "学問の神様。仙台駅東口から近い。", "h": "", "pf": "?", "p": "駐車場は要確認"}, {"id": "g-atago", "c": "goshuin", "n": "愛宕神社（向山）", "lat": 38.245796, "lng": 140.876297, "a": "仙台市太白区向山4-17-1", "d": "広瀬川を見下ろす高台。干支の守り本尊。", "h": "", "pf": "?", "p": "駐車場は要確認"}, {"id": "g-yakushido", "c": "goshuin", "n": "陸奥国分寺薬師堂", "lat": 38.25079, "lng": 140.90062, "a": "仙台市若林区木ノ下2-8-9", "d": "伊達政宗が再建した薬師堂（重要文化財）。", "h": "", "pf": "?", "p": "駐車場は要確認"}, {"id": "g-daikannon", "c": "goshuin", "n": "仙台大観音（大観密寺）", "lat": 38.299706, "lng": 140.823502, "a": "仙台市泉区実沢字中山南31-36", "d": "高さ100mの白い大観音。中に入れる。", "h": "", "pf": "free", "p": "駐車場あり"}, {"id": "g-kamo", "c": "goshuin", "n": "賀茂神社（泉区古内）", "lat": 38.320702, "lng": 140.849365, "a": "仙台市泉区古内字糺1", "d": "上賀茂・下鴨を勧請した古社。", "h": "", "pf": "?", "p": "駐車場は要確認"}, {"id": "g-jogi", "c": "goshuin", "n": "定義如来 西方寺", "lat": 38.36235, "lng": 140.669586, "a": "仙台市青葉区大倉字上下1", "d": "山あいの寺。門前の「三角あぶらあげ」が名物。", "h": "", "pf": "free", "p": "駐車場あり（門前に有料の民間Pも）"}, {"id": "g-akiu", "c": "goshuin", "n": "秋保神社", "lat": 38.267185, "lng": 140.668427, "a": "仙台市太白区秋保町長袋字清水久保1", "d": "勝負の神様。秋保温泉のそば。", "h": "", "pf": "free", "p": "駐車場あり"}, {"id": "g-shiogama", "c": "goshuin", "n": "鹽竈神社・志波彦神社", "lat": 38.319618, "lng": 141.013718, "a": "塩竈市一森山1-1", "d": "陸奥国一宮。境内に志波彦神社もあり御朱印2種。塩釜市場とセットで。", "h": "", "pf": "?", "p": "境内近くまで車で上がれる駐車場あり（料金は要確認）。表参道は202段の石段"}, {"id": "g-sosha", "c": "goshuin", "n": "陸奥総社宮", "lat": 38.31152, "lng": 140.99382, "a": "多賀城市市川字奏社1", "d": "陸奥国の神々を合祀した総社。多賀城跡のすぐ近く。", "h": "", "pf": "?", "p": "駐車場は要確認"}, {"id": "g-zuiganji", "c": "goshuin", "n": "瑞巌寺（五大堂）", "lat": 38.371414, "lng": 141.059006, "a": "宮城郡松島町松島字町内91", "d": "国宝の本堂。五大堂の御朱印もここで。", "h": "", "pf": "paid", "p": "松島海岸の有料駐車場を利用"}, {"id": "g-entsuin", "c": "goshuin", "n": "円通院", "lat": 38.3716, "lng": 141.0614, "a": "宮城郡松島町松島字町内67", "d": "バラ寺。数珠づくり体験も。", "h": "", "pf": "paid", "p": "松島海岸の有料駐車場を利用"}, {"id": "g-takekoma", "c": "goshuin", "n": "竹駒神社", "lat": 38.104763, "lng": 140.862061, "a": "岩沼市稲荷町1-1", "d": "日本三稲荷のひとつ。仙台空港・閖上方面とセットで。", "h": "", "pf": "free", "p": "無料駐車場あり"}, {"id": "g-kanahebi", "c": "goshuin", "n": "金蛇水神社", "lat": 38.11953, "lng": 140.838562, "a": "岩沼市三色吉字水神7", "d": "金運の神社。蛇紋石を財布でなでる。", "h": "", "pf": "free", "p": "無料駐車場あり"}, {"id": "f-jogitofu", "c": "food", "n": "定義とうふ店（三角定義あぶらあげ）", "lat": 38.363586, "lng": 140.669846, "a": "仙台市青葉区大倉字下道1-2", "d": "定義名物の三角あぶらあげ。七味と醤油で揚げたてを。門前の食べ歩きの定番。", "h": "日中（夕方早めに閉まる）", "pf": "free", "p": "定義如来周辺の駐車場（無料／民間有料あり）"}, {"id": "f-jogimonzen", "c": "food", "n": "定義 門前の食べ歩き", "lat": 38.3628, "lng": 140.6693, "a": "仙台市青葉区大倉 定義如来 門前", "d": "参道に団子・こんにゃく・甘味などの店が並ぶ。動画「定義食べ歩き10選」の店はここで探す。", "h": "", "pf": "free", "p": "定義如来周辺の駐車場"}, {"id": "f-hyotan", "c": "food", "n": "阿部蒲鉾店 本店（ひょうたん揚げ）", "lat": 38.26099, "lng": 140.874954, "a": "仙台市青葉区中央2-3-18", "d": "かまぼこを串に2つ刺して揚げた仙台の名物「ひょうたん揚げ」。ケチャップをつけて。", "h": "", "pf": "paid", "p": "専用Pなし。一番町・中央周辺のコインパーキング"}]</script>
+<script id="goshoin-data" type="application/json">[{"id": "bk64", "n": "丸善　仙台アエル店", "pref": "宮城県", "city": "仙台市青葉区", "a": "仙台市青葉区中央１－３－１　ＡＥＲ　１Ｆ", "h": "10:00～18:00", "lat": 38.262653, "lng": 140.881424, "closed": false}, {"id": "bk65", "n": "仙台政府刊行物センター", "pref": "宮城県", "city": "仙台市青葉区", "a": "仙台市青葉区本町３－５－２２ 宮城県管工事会館１階", "h": "月～金 10:00～16:30（祝日を除く）", "lat": 38.268963, "lng": 140.874588, "closed": false}, {"id": "bk66", "n": "BOOK WITH CAFE MARY COLIN", "pref": "宮城県", "city": "仙台市宮城野区", "a": "仙台市宮城野区小田原１－９－２８", "h": "11:00～夕方（不定休あり）", "lat": 38.266811, "lng": 140.892715, "closed": false}, {"id": "bk67", "n": "ブックスなにわ多賀城店", "pref": "宮城県", "city": "多賀城市", "a": "多賀城市八幡１－２－３４ アクロスプラザ多賀城内", "h": "10：00～22：00", "lat": 38.284153, "lng": 140.994171, "closed": false}, {"id": "bk68", "n": "六日町ナマケモノ書店", "pref": "宮城県", "city": "栗原市", "a": "栗原市栗駒岩ケ崎六日町５６", "h": "金~月 11:00～17:00 ※1/13～2/20まで冬期休業のため一時停止", "lat": 38.830853, "lng": 140.990402, "closed": false}, {"id": "bk69", "n": "ブックスなにわ古川店", "pref": "宮城県", "city": "大崎市", "a": "大崎市古川大奥防３４", "h": "10：00～21：00", "lat": 38.586502, "lng": 140.949829, "closed": false}]</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+<script>
+'use strict';
+// ===== データ =====
+const SPOTS = JSON.parse(document.getElementById('spot-data').textContent);
+const GOSHOIN = JSON.parse(document.getElementById('goshoin-data').textContent);
+// 御書印マップ（同じ taku0o0o0.github.io なので記録を共有して読める）のキー形式に合わせる。※読むだけ・書き込まない
+GOSHOIN.forEach(b => { b.c = 'goshoin'; b.key = b.pref + '::' + b.city + '::' + b.n;
+  b.d = '御書印プロジェクト参加店' + (b.closed ? '（閉店・休止）' : ''); b.pf = '?'; b.p = '店舗・周辺の駐車場は要確認'; });
+const ALL = SPOTS.concat(GOSHOIN);
+const BY_ID = Object.fromEntries(ALL.map(s => [s.id, s]));
+
+const CATS = {
+  market:  { name: '市場・朝市', icon: 'i-fish',  bg: '#A42025', fg: '#fff' },
+  goshuin: { name: '御朱印',     icon: 'i-torii', bg: '#231815', fg: '#fff' },
+  goshoin: { name: '御書印',     icon: 'i-book',  bg: '#7F7F7F', fg: '#fff' },
+  sight:   { name: '観光',       icon: 'i-view',  bg: '#fff', fg: '#231815', bd: '#231815' },
+  food:    { name: 'グルメ',     icon: 'i-bowl',  bg: '#fff', fg: '#A42025', bd: '#A42025' },
+  shop:    { name: 'お土産',     icon: 'i-bag',   bg: '#fff', fg: '#7F7F7F', bd: '#7F7F7F' },
+};
+const PF = { free: ['P', 'free', '無料P'], paid: ['P', 'paid', '有料P'], none: ['×', 'none', 'Pなし'], '?': ['?', 'q', 'P要確認'] };
+
+// ===== 保存（この端末のみ） =====
+const LS = 'sendai-trip-v1';
+const DEFAULT_STATE = () => ({
+  trip: { start: '', end: '' },
+  hotel: null,                         // {name, lat, lng}
+  plans: [
+    { id: 'p1', title: '魚市場に行く', date: '', time: '', spot: 'm-shiogama', memo: '候補：塩釜仲卸市場／松島さかな市場／杜の市場／仙台朝市／ゆりあげ港朝市（日曜朝）', done: false },
+    { id: 'p3', title: '定義で食べ歩き', date: '', time: '', spot: 'f-jogimonzen', memo: '三角定義あぶらあげ（定義とうふ店）ほか。参考：YouTube「定義食べ歩き10選」https://www.youtube.com/watch?v=xTVhUwgp7RY　定義如来の御朱印もセットで', done: false },
+    { id: 'p4', title: 'ひょうたん揚げを食べる', date: '', time: '', spot: 'f-hyotan', memo: '阿部蒲鉾店 本店（仙台中心部）', done: false },
+    { id: 'p2', title: '牡蠣ストラップを買う', date: '', time: '', spot: null, memo: '売っている店はまだ未確認。松島・塩竈のお土産店で探す。見つけたら場所を登録', done: false },
+  ],
+  got: {},                             // 御朱印いただいた {spotId: 日付}
+  filters: null,
+});
+let S;
+let storageOK = true;
+try {
+  const raw = localStorage.getItem(LS);
+  S = raw ? Object.assign(DEFAULT_STATE(), JSON.parse(raw)) : DEFAULT_STATE();
+} catch (e) { S = DEFAULT_STATE(); storageOK = false; }
+function save() {
+  try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { toast('保存できませんでした（プライベートモード？）'); }
+}
+function goshoinVisited() {
+  try { return JSON.parse(localStorage.getItem('goshoin-map-visited-v2') || '{}') || {}; } catch (e) { return {}; }
+}
+let VISITED = goshoinVisited();
+
+// ===== ユーティリティ =====
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const linkify = s => esc(s).replace(/https?:\/\/[^\s　、。）)]+/g, u => `<a href="${u}" target="_blank" rel="noopener" onclick="event.stopPropagation()">リンク</a>`);
+const ic = (id, cls = 'ico') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function km(a, b) {
+  const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+const fmtKm = d => d < 1 ? Math.round(d * 1000) + 'm' : d.toFixed(d < 10 ? 1 : 0) + 'km';
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+const DOW = ['日', '月', '火', '水', '木', '金', '土'];
+function dateHTML(ds) {
+  if (!ds) return '<span class="date">日付未定</span>';
+  const d = new Date(ds + 'T00:00');
+  return `<span class="date"><sup>${d.getMonth() + 1}</sup>/${d.getDate()}<span class="dow">${DOW[d.getDay()]}</span></span>`;
+}
+function tripDays() {
+  const { start, end } = S.trip; if (!start) return [];
+  const out = [], a = new Date(start + 'T00:00'), b = new Date((end || start) + 'T00:00');
+  for (let d = new Date(a); d <= b && out.length < 14; d.setDate(d.getDate() + 1))
+    out.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));
+  return out;
+}
+const gmapsDir = (lat, lng) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
+const gmapsParking = (lat, lng) => `https://www.google.com/maps/search/%E9%A7%90%E8%BB%8A%E5%A0%B4/@${lat},${lng},17z`;
+function planLoc(p) {
+  if (p.spot && BY_ID[p.spot]) return { lat: BY_ID[p.spot].lat, lng: BY_ID[p.spot].lng, name: BY_ID[p.spot].n };
+  if (p.loc) return p.loc;
+  return null;
+}
+
+// ===== 地図 =====
+const map = L.map('map', { zoomControl: false, maxZoom: 19, minZoom: 7 }).setView([38.29, 140.93], 11);
+L.control.zoom({ position: 'topright' }).addTo(map);
+const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
+(async () => {
+  try {
+    if (!L.maplibreGL || !window.maplibregl) throw 0;
+    const style = await (await fetch('https://tiles.openfreemap.org/styles/liberty')).json();
+    for (const l of style.layers) if (l.layout && l.layout['text-field']) l.layout['text-field'] = ['coalesce', ['get', 'name:ja'], ['get', 'name']];
+    L.maplibreGL({ style, attribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> ' + OSM_ATTR }).addTo(map);
+  } catch (e) {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: OSM_ATTR }).addTo(map);
+  }
+})();
+const legend = L.control({ position: 'bottomleft' });
+legend.onAdd = () => {
+  const d = L.DomUtil.create('div', 'legend');
+  d.innerHTML = `<div><span class="ppin" style="min-width:18px;height:18px;font-size:10px;outline-offset:-3px">1</span>予定</div>
+    <div><span class="pk free">P</span>無料P <span class="pk paid" style="margin-left:4px">P</span>有料P</div>`;
+  return d;
+};
+legend.addTo(map);
+
+const spotLayer = L.layerGroup().addTo(map);
+const planLayer = L.layerGroup().addTo(map);
+const hotelLayer = L.layerGroup().addTo(map);
+const markers = {};
+const ON = S.filters || { market: 1, goshuin: 1, goshoin: 1, sight: 1, food: 1, shop: 1 };
+
+function pinHTML(s) {
+  const c = CATS[s.c], got = (s.c === 'goshuin' && S.got[s.id]) || (s.c === 'goshoin' && VISITED[s.key]);
+  const p = PF[s.pf] && s.pf !== '?' ? `<span class="p ${PF[s.pf][1]}">${PF[s.pf][0]}</span>` : '';
+  return `<div class="pin${got ? ' got' : ''}" style="background:${c.bg};color:${c.fg};${c.bd ? 'border:2px solid ' + c.bd : 'border:2px solid #fff'}">${ic(c.icon)}${p}</div>`;
+}
+function popupHTML(s) {
+  const c = CATS[s.c], pf = PF[s.pf] || PF['?'];
+  const plans = S.plans.filter(p => p.spot === s.id);
+  let stamp = '';
+  if (s.c === 'goshuin') stamp = `<button type="button" class="btn sm" data-act="got" data-id="${s.id}">${ic('i-check')}${S.got[s.id] ? 'いただいた ✓（取り消す）' : 'いただいたら押す'}</button>`;
+  if (s.c === 'goshoin') stamp = `<span class="tag ${VISITED[s.key] ? 'done' : ''}">${VISITED[s.key] ? '御書印マップで訪問済み' : '御書印マップ未訪問'}</span>`;
+  return `<div class="pop"><div class="cat">${c.name}</div><h3>${esc(s.n)}</h3>
+    ${s.d ? `<div>${esc(s.d)}</div>` : ''}
+    ${s.a ? `<div class="row">${ic('i-pin')}<span>${esc(s.a)}</span></div>` : ''}
+    ${s.h ? `<div class="row">${ic('i-clock')}<span>${esc(s.h)}</span></div>` : ''}
+    <div class="row">${ic('i-car')}<span><span class="pk ${pf[1]}">${pf[0]}</span><b>${pf[2]}</b>　${esc(s.p || '')}</span></div>
+    ${plans.length ? `<div class="row">${ic('i-flag')}<span>予定：${plans.map(p => esc(p.title)).join('、')}</span></div>` : ''}
+    <div class="btns">
+      <button type="button" class="btn sm pri" data-act="addplan" data-id="${s.id}">${ic('i-plus')}予定に追加</button>
+      <a class="btn sm" href="${gmapsDir(s.lat, s.lng)}" target="_blank" rel="noopener">${ic('i-nav')}ナビ</a>
+      <a class="btn sm" href="${gmapsParking(s.lat, s.lng)}" target="_blank" rel="noopener">${ic('i-p')}周辺の駐車場</a>
+      ${stamp}
+    </div></div>`;
+}
+function drawSpots() {
+  spotLayer.clearLayers();
+  for (const s of ALL) {
+    if (!ON[s.c]) continue;
+    const m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14], html: pinHTML(s) }), title: s.n });
+    m.bindPopup(() => popupHTML(s), { maxWidth: 300 });
+    m.addTo(spotLayer); markers[s.id] = m;
+  }
+}
+function drawPlans() {
+  planLayer.clearLayers();
+  sortedPlans().forEach((p, i) => {
+    const l = planLoc(p); if (!l) return;
+    L.marker([l.lat, l.lng], { zIndexOffset: 1000, icon: L.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 34], popupAnchor: [0, -30],
+      html: `<div class="ppin${p.done ? ' done' : ''}">${i + 1}</div>` }) })
+      .bindPopup(`<div class="pop"><div class="cat">予定 ${p.date ? p.date.slice(5).replace('-', '/') : '日付未定'} ${esc(p.time)}</div><h3>${esc(p.title)}</h3>${l.name ? `<div>${esc(l.name)}</div>` : ''}${p.memo ? `<div style="margin-top:4px">${esc(p.memo)}</div>` : ''}
+        <div class="btns"><button type="button" class="btn sm" data-act="editplan" data-id="${p.id}">${ic('i-edit')}編集</button>
+        <a class="btn sm" href="${gmapsDir(l.lat, l.lng)}" target="_blank" rel="noopener">${ic('i-nav')}ナビ</a>
+        <a class="btn sm" href="${gmapsParking(l.lat, l.lng)}" target="_blank" rel="noopener">${ic('i-p')}周辺の駐車場</a></div></div>`)
+      .addTo(planLayer);
+  });
+}
+function drawHotel() {
+  hotelLayer.clearLayers();
+  if (!S.hotel) return;
+  L.marker([S.hotel.lat, S.hotel.lng], { zIndexOffset: 900, icon: L.divIcon({ className: '', iconSize: [32, 32], iconAnchor: [16, 16], html: `<div class="hotel">${ic('i-home')}</div>` }) })
+    .bindPopup(`<div class="pop"><div class="cat">宿</div><h3>${esc(S.hotel.name)}</h3><div class="btns"><a class="btn sm" href="${gmapsDir(S.hotel.lat, S.hotel.lng)}" target="_blank" rel="noopener">${ic('i-nav')}ナビ</a></div></div>`)
+    .addTo(hotelLayer);
+}
+// ポップアップ内のボタン
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  if (act === 'addplan') { map.closePopup(); openPlan(null, { spot: id, title: BY_ID[id].n + 'に行く' }); }
+  if (act === 'editplan') { map.closePopup(); openPlan(S.plans.find(p => p.id === id)); }
+  if (act === 'got') {
+    if (S.got[id]) delete S.got[id]; else S.got[id] = new Date().toISOString().slice(0, 10);
+    save(); map.closePopup(); drawSpots(); renderStamp(); toast(S.got[id] ? '御朱印をいただいた記録をつけました' : '記録を取り消しました');
+  }
+});
+function focusSpot(id) {
+  const s = BY_ID[id]; if (!s) return;
+  if (!ON[s.c]) { ON[s.c] = 1; S.filters = ON; save(); renderChips(); drawSpots(); }
+  map.setView([s.lat, s.lng], Math.max(map.getZoom(), 15));
+  setTimeout(() => markers[id] && markers[id].openPopup(), 250);
+  if (innerWidth <= 760) $('#side').classList.add('min'), syncToggle();
+}
+
+// ===== 予定 =====
+function sortedPlans() {
+  return S.plans.slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || (a.time || '99').localeCompare(b.time || '99') || (a.order ?? 0) - (b.order ?? 0));
+}
+function renderPlans() {
+  const list = sortedPlans();
+  $('#planCnt').textContent = list.filter(p => !p.done).length;
+  let html = `<div class="addbar"><button class="btn pri" id="addPlan" style="flex:1">${ic('i-plus')}予定を追加</button><button class="btn" id="copyPlan" title="テキストでコピー">${ic('i-copy')}</button></div>`;
+  const groups = {};
+  list.forEach((p, i) => { p._n = i + 1; (groups[p.date || ''] ||= []).push(p); });
+  const keys = Object.keys(groups).sort((a, b) => (a || '9999').localeCompare(b || '9999'));
+  for (const k of keys) {
+    html += `<div class="sec">${dateHTML(k)}<span class="line"></span></div>`;
+    let prev = k && S.hotel ? { lat: S.hotel.lat, lng: S.hotel.lng } : null;
+    for (const p of groups[k]) {
+      const l = planLoc(p);
+      const dist = k && l && prev ? `<span class="tag">${ic('i-car', 'ico" style="width:12px;height:12px')}約${fmtKm(km(prev, l) * 1.3)}</span>` : '';
+      if (l) prev = l;
+      const s = p.spot && BY_ID[p.spot];
+      html += `<div class="plan${p.done ? ' done' : ''}" data-id="${p.id}">
+        <button class="ck" data-pk="done" title="済">${p.done ? ic('i-check') : ''}</button>
+        <div style="flex:1;min-width:0;cursor:pointer" data-pk="go">
+          <div class="t">${p.time ? `<span class="tm">${esc(p.time)}</span>` : ''}${l ? `<span class="ppin" style="display:inline-flex;min-width:18px;height:18px;font-size:10px;outline-offset:-3px;margin-right:6px;vertical-align:2px">${p._n}</span>` : ''}${esc(p.title)}</div>
+          <div class="m">${l ? esc(l.name || '地図上の地点') + ' ' : '<span style="color:#A42025">場所未設定</span> '}${dist}
+          ${s ? `<span class="pk ${(PF[s.pf] || PF['?'])[1]}">${(PF[s.pf] || PF['?'])[0]}</span>${esc((PF[s.pf] || PF['?'])[2])}` : ''}</div>
+          ${p.memo ? `<div class="m" style="color:#231815">${linkify(p.memo)}</div>` : ''}
+        </div>
+        <div class="acts"><button class="iconbtn" data-pk="edit" title="編集">${ic('i-edit')}</button></div>
+      </div>`;
+    }
+  }
+  if (!list.length) html += `<div class="note">予定はまだありません。「予定を追加」か、地図のスポットから「予定に追加」できます。</div>`;
+  html += `<div class="note">${S.hotel ? '距離は宿→各予定の直線距離×1.3の目安です。' : '「日程・宿」で宿を登録すると、各日の移動距離の目安が出ます。'}<br>
+    予定と御朱印の記録はこの端末のブラウザに保存されます（サーバーには送りません）。<br>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" id="exp">${ic('i-down')}書き出し</button><button class="btn sm" id="imp">${ic('i-up')}読み込み</button></div>
+    ${storageOK ? '' : '<b style="color:#A42025">この環境では保存できません。書き出しでバックアップしてください。</b>'}</div>`;
+  $('#pane-plan').innerHTML = html;
+  $('#addPlan').onclick = () => openPlan(null, {});
+  $('#copyPlan').onclick = copyPlans;
+  $('#exp').onclick = exportData;
+  $('#imp').onclick = importData;
+  drawPlans();
+}
+$('#pane-plan').addEventListener('click', e => {
+  const b = e.target.closest('[data-pk]'); if (!b) return;
+  const id = b.closest('.plan').dataset.id, p = S.plans.find(x => x.id === id);
+  if (b.dataset.pk === 'done') { p.done = !p.done; save(); renderPlans(); renderSpots(); }
+  if (b.dataset.pk === 'edit') openPlan(p);
+  if (b.dataset.pk === 'go') {
+    const l = planLoc(p);
+    if (!l) { openPlan(p); return; }
+    if (p.spot) focusSpot(p.spot); else map.setView([l.lat, l.lng], 15);
+  }
+});
+function copyPlans() {
+  const lines = ['仙台旅行 予定'];
+  let cur = null;
+  for (const p of sortedPlans()) {
+    if (p.date !== cur) { cur = p.date; lines.push('', p.date ? '■ ' + p.date.slice(5).replace('-', '/') + '（' + DOW[new Date(p.date + 'T00:00').getDay()] + '）' : '■ 日付未定'); }
+    const l = planLoc(p);
+    lines.push(`${p.done ? '☑' : '□'} ${p.time ? p.time + ' ' : ''}${p.title}${l && l.name ? '（' + l.name + '）' : ''}`);
+  }
+  navigator.clipboard?.writeText(lines.join('\n')).then(() => toast('予定をテキストでコピーしました'), () => toast('コピーできませんでした'));
+}
+
+// 予定の追加・編集ダイアログ
+let pickCb = null;
+function openPlan(p, preset = {}) {
+  const isNew = !p;
+  const d = Object.assign({ title: '', date: '', time: '', spot: null, loc: null, memo: '' }, p || preset);
+  const days = tripDays();
+  const dayOpts = ['<option value="">未定</option>'].concat(days.map(x => `<option value="${x}" ${x === d.date ? 'selected' : ''}>${x.slice(5).replace('-', '/')}（${DOW[new Date(x + 'T00:00').getDay()]}）</option>`));
+  if (d.date && !days.includes(d.date)) dayOpts.push(`<option value="${d.date}" selected>${d.date}</option>`);
+  const spotOpts = ['<option value="">（なし）</option>'].concat(Object.entries(CATS).map(([k, c]) =>
+    `<optgroup label="${c.name}">${ALL.filter(s => s.c === k).map(s => `<option value="${s.id}" ${s.id === d.spot ? 'selected' : ''}>${esc(s.n)}</option>`).join('')}</optgroup>`));
+  const f = $('#dlgForm');
+  f.innerHTML = `<h2>${isNew ? '予定を追加' : '予定を編集'}</h2><div class="body">
+    <label>やること<input name="title" value="${esc(d.title)}" placeholder="例：牛たんを食べる" required></label>
+    <div class="two"><label>日付${days.length ? `<select name="date">${dayOpts.join('')}</select>` : `<input type="date" name="date" value="${esc(d.date)}">`}</label>
+      <label>時刻<input type="time" name="time" value="${esc(d.time)}"></label></div>
+    <label>場所（スポットから選ぶ）<select name="spot">${spotOpts.join('')}</select></label>
+    <div class="locrow">または <span id="locName">${d.loc ? esc(d.loc.name || '地図上の地点') : ''}</span>
+      <button type="button" class="btn sm" id="pickMap">${ic('i-pin')}地図で選ぶ</button>
+      ${d.loc ? '<button type="button" class="btn sm" id="clearLoc">解除</button>' : ''}</div>
+    <label>メモ<textarea name="memo" rows="3">${esc(d.memo)}</textarea></label>
+  </div><div class="foot">
+    ${isNew ? '' : `<button type="button" class="btn" id="delPlan" style="margin-right:auto">${ic('i-trash')}削除</button>`}
+    <button type="button" class="btn" value="cancel" id="cancelPlan">やめる</button><button class="btn pri" value="ok">保存</button></div>`;
+  let loc = d.loc;
+  const dlg = $('#dlg');
+  f.querySelector('#cancelPlan').onclick = () => dlg.close();
+  const clr = f.querySelector('#clearLoc'); if (clr) clr.onclick = () => { loc = null; f.querySelector('#locName').textContent = ''; clr.remove(); };
+  f.querySelector('#pickMap').onclick = () => {
+    const keep = readForm(); dlg.close();
+    startPick(ll => {
+      const name = prompt('この地点の名前（例：牡蠣ストラップの店）', '') ?? '';
+      openPlan(p, Object.assign(keep, { spot: null, loc: { lat: ll.lat, lng: ll.lng, name: name || '地図上の地点' } }));
+      if (p) Object.assign(p, {}); // 保存は「保存」ボタンで
+    }, () => openPlan(p, keep));
+  };
+  const del = f.querySelector('#delPlan');
+  if (del) del.onclick = () => { if (confirm('この予定を削除しますか？')) { S.plans = S.plans.filter(x => x !== p); save(); dlg.close(); renderPlans(); renderSpots(); } };
+  function readForm() {
+    const fd = new FormData(f);
+    return { title: fd.get('title').trim(), date: fd.get('date') || '', time: fd.get('time') || '', spot: fd.get('spot') || null, loc: fd.get('spot') ? null : loc, memo: fd.get('memo').trim() };
+  }
+  f.onsubmit = e => {
+    if (e.submitter && e.submitter.value !== 'ok') return;
+    const v = readForm(); if (!v.title) return;
+    if (isNew) S.plans.push(Object.assign({ id: uid(), done: false, order: Date.now() }, v)); else Object.assign(p, v);
+    save(); renderPlans(); renderSpots(); setTab('plan'); toast('予定を保存しました');
+  };
+  dlg.showModal();
+}
+function startPick(ok, cancel) {
+  $('#pickbar').style.display = 'flex';
+  if (innerWidth <= 760) { $('#side').classList.add('min'); syncToggle(); }
+  pickCb = { ok, cancel };
+}
+function endPick() { $('#pickbar').style.display = 'none'; pickCb = null; }
+map.on('click', e => { if (!pickCb) return; const cb = pickCb; endPick(); cb.ok(e.latlng); });
+$('#pickCancel').onclick = () => { const cb = pickCb; endPick(); cb && cb.cancel(); };
+
+// ===== スポット一覧 =====
+function renderChips() {
+  $('#chips').innerHTML = Object.entries(CATS).map(([k, c]) =>
+    `<button class="chip ${ON[k] ? '' : 'off'}" data-c="${k}">${ic(c.icon)}${c.name}<span style="opacity:.6;font-weight:500">${ALL.filter(s => s.c === k).length}</span></button>`).join('');
+}
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  ON[b.dataset.c] = ON[b.dataset.c] ? 0 : 1; S.filters = ON; save(); renderChips(); drawSpots(); renderSpots();
+});
+function spotRow(s, extra = '') {
+  const c = CATS[s.c], pf = PF[s.pf] || PF['?'];
+  const got = (s.c === 'goshuin' && S.got[s.id]) ? '<span class="tag done">いただいた</span>' : (s.c === 'goshoin' && VISITED[s.key]) ? '<span class="tag done">訪問済</span>' : '';
+  const inPlan = S.plans.some(p => p.spot === s.id) ? `<span class="tag" style="color:#A42025">予定</span>` : '';
+  return `<div class="item" data-id="${s.id}"><span class="badge" style="background:${c.bg};color:${c.fg};${c.bd ? 'border:2px solid ' + c.bd : ''}">${ic(c.icon)}</span>
+    <div style="min-width:0"><div class="t">${esc(s.n)}</div><div class="m">${inPlan}${got}<span class="pk ${pf[1]}">${pf[0]}</span>${esc(pf[2])}${s.d ? '・' + esc(s.d) : ''}</div></div>
+    ${extra ? `<div class="r">${extra}</div>` : ''}</div>`;
+}
+function renderSpots() {
+  const q = $('#q').value.trim(), sort = $('#sort').value;
+  let list = ALL.filter(s => ON[s.c] && (!q || (s.n + (s.a || '') + (s.d || '')).includes(q)));
+  let ref = null;
+  if (sort === 'near') { const c = map.getCenter(); ref = { lat: c.lat, lng: c.lng }; }
+  if (sort === 'hotel') { if (S.hotel) ref = S.hotel; else { toast('先に「日程・宿」で宿を登録してください'); $('#sort').value = 'cat'; } }
+  let html = '';
+  if (ref) {
+    list = list.map(s => [s, km(ref, s)]).sort((a, b) => a[1] - b[1]);
+    html = list.map(([s, d]) => spotRow(s, fmtKm(d))).join('');
+  } else {
+    for (const k of Object.keys(CATS)) {
+      const g = list.filter(s => s.c === k); if (!g.length) continue;
+      html += `<div class="sec">${ic(CATS[k].icon)}${CATS[k].name}<span class="line"></span></div>` + g.map(s => spotRow(s)).join('');
+    }
+  }
+  $('#spotList').innerHTML = html || '<div class="note">該当なし。右の虫めがねで地名検索もできます。</div>';
+}
+$('#spotList').addEventListener('click', e => { const it = e.target.closest('.item'); if (it) focusSpot(it.dataset.id); });
+$('#q').addEventListener('input', renderSpots);
+$('#sort').addEventListener('change', renderSpots);
+map.on('moveend', () => { if ($('#sort').value === 'near') renderSpots(); });
+
+// 地名検索（国土地理院）
+const searchLayer = L.layerGroup().addTo(map);
+async function geoSearch(q) {
+  const r = await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q));
+  const j = await r.json();
+  return j.slice(0, 15).map(f => ({ name: f.properties.title, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }));
+}
+$('#qgo').onclick = async () => {
+  const q = $('#q').value.trim(); if (!q) return;
+  const sr = $('#sr'); sr.hidden = false; sr.innerHTML = '<div>検索中…</div>';
+  try {
+    let res = await geoSearch(q);
+    // 宮城県の結果を優先
+    res.sort((a, b) => (b.name.includes('宮城') ? 1 : 0) - (a.name.includes('宮城') ? 1 : 0));
+    if (!res.length) { sr.innerHTML = '<div>見つかりませんでした</div>'; return; }
+    sr.innerHTML = res.map((r, i) => `<div data-i="${i}">${esc(r.name)}</div>`).join('');
+    sr.onclick = e => {
+      const d = e.target.closest('[data-i]'); if (!d) return; const r = res[+d.dataset.i];
+      sr.hidden = true; searchLayer.clearLayers();
+      L.marker([r.lat, r.lng]).addTo(searchLayer).bindPopup(`<div class="pop"><h3>${esc(r.name)}</h3><div class="btns">
+        <button type="button" class="btn sm pri" id="srAdd">${ic('i-plus')}予定に追加</button>
+        <a class="btn sm" href="${gmapsParking(r.lat, r.lng)}" target="_blank" rel="noopener">${ic('i-p')}周辺の駐車場</a></div></div>`).openPopup();
+      map.setView([r.lat, r.lng], 15);
+      setTimeout(() => { const b = document.getElementById('srAdd'); if (b) b.onclick = () => { map.closePopup(); openPlan(null, { title: '', loc: { lat: r.lat, lng: r.lng, name: r.name } }); }; }, 50);
+    };
+  } catch (e) { sr.innerHTML = '<div>検索できませんでした（通信を確認）</div>'; }
+};
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') $('#qgo').click(); });
+
+// ===== 駐車場タブ =====
+function renderPark() {
+  const ref = S.hotel;
+  const rows = ALL.filter(s => s.c !== 'goshoin');
+  const grp = { free: [], paid: [], '?': [], none: [] };
+  rows.forEach(s => (grp[s.pf] || grp['?']).push(s));
+  const planSpots = new Set(S.plans.map(p => p.spot).filter(Boolean));
+  const row = s => `<div class="item" data-id="${s.id}"><span class="pk ${(PF[s.pf] || PF['?'])[1]}" style="width:26px;height:26px;font-size:15px;border-radius:5px">${(PF[s.pf] || PF['?'])[0]}</span>
+    <div style="min-width:0;flex:1"><div class="t">${planSpots.has(s.id) ? '<span class="tag" style="color:#A42025">予定</span>' : ''}${esc(s.n)}</div><div class="m">${esc(s.p || '')}</div></div>
+    <a class="iconbtn" href="${gmapsParking(s.lat, s.lng)}" target="_blank" rel="noopener" title="周辺の駐車場をGoogleマップで" onclick="event.stopPropagation()">${ic('i-search')}</a></div>`;
+  let html = `<div class="note">各スポットの駐車場の目安です（料金・台数・営業時間は変わることがあるので、行く前に公式サイトやGoogleマップで確認してください）。<br>虫めがねで、そのスポット周辺のコインパーキングをGoogleマップで探せます。</div>`;
+  const labels = { free: '無料駐車場あり', paid: '有料駐車場', '?': '要確認', none: '駐車場なし' };
+  for (const k of ['free', 'paid', '?', 'none']) {
+    if (!grp[k].length) continue;
+    html += `<div class="sec"><span class="pk ${PF[k][1]}" style="width:20px;height:20px">${PF[k][0]}</span>${labels[k]}<span class="line"></span></div>` + grp[k].map(row).join('');
+  }
+  html += `<div class="note"><b>運転メモ</b><br>・12月の仙台は朝晩の路面凍結に注意。秋保・定義など山側はスタッドレス推奨。<br>・光のページェント期間の定禅寺通周辺は夕方から大渋滞。少し離れて停めて地下鉄（勾当台公園駅）が楽。<br>・塩釜市場は土日の朝が混むので早めに。</div>`;
+  $('#pane-park').innerHTML = html;
+}
+$('#pane-park').addEventListener('click', e => { const it = e.target.closest('.item'); if (it && !e.target.closest('a')) focusSpot(it.dataset.id); });
+
+// ===== 御朱印・御書印タブ =====
+function renderStamp() {
+  VISITED = goshoinVisited();
+  const gs = ALL.filter(s => s.c === 'goshuin'), bs = GOSHOIN;
+  const ng = gs.filter(s => S.got[s.id]).length, nb = bs.filter(s => VISITED[s.key]).length;
+  let html = `<div class="note">御朱印は寺社の社務所・納経所で。授与時間はだいたい9〜16時ごろ（寺社ごとに違うので要確認）。<br>いただいたら地図のポップアップか右の□でチェック。</div>
+    <div class="sec">${ic('i-torii')}御朱印 <span style="color:#A42025">${ng}</span> / ${gs.length}<span class="line"></span></div>`;
+  html += gs.map(s => `<div class="item" data-id="${s.id}"><span class="badge" style="background:#231815;color:#fff">${ic('i-torii')}</span>
+    <div style="min-width:0;flex:1"><div class="t">${esc(s.n)}</div><div class="m"><span class="pk ${(PF[s.pf] || PF['?'])[1]}">${(PF[s.pf] || PF['?'])[0]}</span>${esc(s.d)}</div></div>
+    <button class="ck" data-got="${s.id}" style="width:26px;height:26px;border:2px solid #231815;border-radius:4px;background:${S.got[s.id] ? '#231815' : '#fff'};color:#fff;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center" title="いただいた">${S.got[s.id] ? ic('i-check') : ''}</button></div>`).join('');
+  html += `<div class="sec">${ic('i-book')}御書印（宮城県） <span style="color:#A42025">${nb}</span> / ${bs.length}<span class="line"></span></div>
+    <div class="note" style="padding-top:0">御書印マップの訪問記録をそのまま表示しています（このページからは変更しません）。記録をつけるのは <a href="https://taku0o0o0.github.io/goshoin-map/" target="_blank" rel="noopener">御書印マップ</a> で。<br>※ホーム画面に追加したアプリ版で記録している場合は、別の保存領域なので反映されません。</div>`;
+  html += bs.map(s => `<div class="item" data-id="${s.id}"><span class="badge" style="background:#7F7F7F;color:#fff">${ic('i-book')}</span>
+    <div style="min-width:0;flex:1"><div class="t">${esc(s.n)}</div><div class="m">${VISITED[s.key] ? '<span class="tag done">訪問済</span>' : ''}${esc(s.city)}・${esc(s.h || '')}</div></div></div>`).join('');
+  $('#pane-stamp').innerHTML = html;
+}
+$('#pane-stamp').addEventListener('click', e => {
+  const g = e.target.closest('[data-got]');
+  if (g) { const id = g.dataset.got; if (S.got[id]) delete S.got[id]; else S.got[id] = new Date().toISOString().slice(0, 10); save(); renderStamp(); drawSpots(); renderSpots(); return; }
+  if (e.target.closest('a')) return;
+  const it = e.target.closest('.item'); if (it) focusSpot(it.dataset.id);
+});
+
+// ===== 日程・宿 =====
+function renderTrip() {
+  const { start, end } = S.trip;
+  const f = ds => { const d = new Date(ds + 'T00:00'); return `${d.getMonth() + 1}/${d.getDate()}(${DOW[d.getDay()]})`; };
+  $('#tripLabel').textContent = (start ? (f(start) + (end && end !== start ? '〜' + f(end) : '')) : '日程 未定') + (S.hotel ? '　宿：' + S.hotel.name : '');
+}
+$('#tripBtn').onclick = () => openTrip();
+function openTrip(hotelDraft) {
+  const h = hotelDraft !== undefined ? hotelDraft : S.hotel;
+  const f = $('#dlgForm');
+  f.innerHTML = `<h2>日程・宿</h2><div class="body">
+    <div class="two"><label>出発日<input type="date" name="start" value="${esc(S.trip.start)}"></label><label>最終日<input type="date" name="end" value="${esc(S.trip.end)}"></label></div>
+    <label>宿の名前<input name="hname" value="${esc(h ? h.name : '')}" placeholder="例：〇〇ホテル仙台"></label>
+    <div class="locrow"><span id="hloc">${h ? `位置：${h.lat.toFixed(4)}, ${h.lng.toFixed(4)}` : '位置 未設定'}</span>
+      <button type="button" class="btn sm" id="hsearch">${ic('i-search')}住所で検索</button><button type="button" class="btn sm" id="hpick">${ic('i-pin')}地図で選ぶ</button></div>
+    <input name="haddr" placeholder="宿の住所（住所で検索に使う）" style="font-size:13px">
+    <div class="sr" id="hsr" hidden style="margin:0"></div>
+    ${h ? '<button type="button" class="btn sm" id="hclear" style="align-self:flex-start">宿を解除</button>' : ''}
+  </div><div class="foot"><button type="button" class="btn" id="tcancel">やめる</button><button class="btn pri" value="ok">保存</button></div>`;
+  let hotel = h ? Object.assign({}, h) : null;
+  const dlg = $('#dlg');
+  f.querySelector('#tcancel').onclick = () => dlg.close();
+  const setLoc = (lat, lng) => { hotel = { name: f.hname.value.trim() || '宿', lat, lng }; f.querySelector('#hloc').textContent = `位置：${lat.toFixed(4)}, ${lng.toFixed(4)}`; };
+  f.querySelector('#hsearch').onclick = async () => {
+    const q = f.haddr.value.trim() || f.hname.value.trim(); if (!q) { toast('住所を入力してください'); return; }
+    const sr = f.querySelector('#hsr'); sr.hidden = false; sr.innerHTML = '<div>検索中…</div>';
+    try {
+      const res = await geoSearch(q);
+      sr.innerHTML = res.length ? res.map((r, i) => `<div data-i="${i}">${esc(r.name)}</div>`).join('') : '<div>見つかりませんでした。「地図で選ぶ」を使ってください</div>';
+      sr.onclick = e => { const d = e.target.closest('[data-i]'); if (!d) return; const r = res[+d.dataset.i]; setLoc(r.lat, r.lng); sr.hidden = true; };
+    } catch (e) { sr.innerHTML = '<div>検索できませんでした</div>'; }
+  };
+  f.querySelector('#hpick').onclick = () => {
+    const name = f.hname.value.trim(), st = f.start.value, en = f.end.value;
+    dlg.close();
+    startPick(ll => { S.trip = { start: st, end: en }; openTrip({ name: name || '宿', lat: ll.lat, lng: ll.lng }); }, () => openTrip(hotel));
+  };
+  const hc = f.querySelector('#hclear'); if (hc) hc.onclick = () => { hotel = null; f.querySelector('#hloc').textContent = '位置 未設定'; f.hname.value = ''; hc.remove(); };
+  f.onsubmit = e => {
+    if (e.submitter && e.submitter.value !== 'ok') return;
+    let st = f.start.value, en = f.end.value; if (st && en && en < st) [st, en] = [en, st];
+    S.trip = { start: st, end: en || st };
+    if (hotel) hotel.name = f.hname.value.trim() || '宿';
+    S.hotel = hotel; save(); renderTrip(); drawHotel(); renderPlans(); toast('保存しました');
+  };
+  dlg.showModal();
+}
+
+// ===== 書き出し・読み込み =====
+function exportData() {
+  const blob = new Blob([JSON.stringify({ app: 'sendai-trip', v: 1, at: new Date().toISOString(), data: S }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sendai-trip-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function importData() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = async () => {
+    try {
+      const j = JSON.parse(await inp.files[0].text()); const d = j.data || j;
+      if (!Array.isArray(d.plans)) throw 0;
+      // 足し算で取り込む（今の予定は消さない）
+      const ids = new Set(S.plans.map(p => p.id)); let n = 0;
+      d.plans.forEach(p => { if (!ids.has(p.id)) { S.plans.push(p); n++; } });
+      Object.assign(S.got, d.got || {});
+      if (!S.trip.start && d.trip) S.trip = d.trip;
+      if (!S.hotel && d.hotel) S.hotel = d.hotel;
+      save(); renderAll(); toast(`予定を${n}件読み込みました（既存の予定はそのまま）`);
+    } catch (e) { toast('読み込めませんでした'); }
+  };
+  inp.click();
+}
+
+// ===== タブ・モバイル =====
+function setTab(t) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
+  if (innerWidth <= 760) { $('#side').classList.remove('min'); syncToggle(); setTimeout(() => map.invalidateSize(), 50); }
+}
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); });
+function syncToggle() { $('#togglebtn').textContent = $('#side').classList.contains('min') ? '一覧を開く' : '一覧を閉じる'; setTimeout(() => map.invalidateSize(), 60); }
+$('#togglebtn').onclick = () => { $('#side').classList.toggle('min'); syncToggle(); };
+
+// 現在地
+let meMarker;
+$('#locbtn').onclick = () => {
+  if (!navigator.geolocation) return toast('現在地を取得できません');
+  navigator.geolocation.getCurrentPosition(p => {
+    const ll = [p.coords.latitude, p.coords.longitude];
+    if (meMarker) meMarker.setLatLng(ll); else meMarker = L.marker(ll, { icon: L.divIcon({ className: '', iconSize: [16, 16], html: '<div class="me"></div>' }), zIndexOffset: 2000 }).addTo(map);
+    map.setView(ll, 15);
+  }, () => toast('現在地を取得できませんでした'), { enableHighAccuracy: true, timeout: 10000 });
+};
+
+// 御書印マップで記録が変わったら反映（別タブで開いている場合）
+addEventListener('storage', e => { if (e.key === 'goshoin-map-visited-v2') { VISITED = goshoinVisited(); drawSpots(); renderStamp(); renderSpots(); } });
+
+function renderAll() { renderTrip(); renderChips(); drawSpots(); drawHotel(); renderPlans(); renderSpots(); renderPark(); renderStamp(); }
+renderAll();
+map.fitBounds(L.latLngBounds(SPOTS.map(s => [s.lat, s.lng])), { padding: [20, 20] });
+window.sendaiTrip = { S, ALL, map };
+</script>
+</body>
+</html>
