@@ -4,6 +4,7 @@
 <Style id="s-market"><IconStyle><color>ff2520A4</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
 <Style id="s-goshuin"><IconStyle><color>ff151823</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
 <Style id="s-goshoin"><IconStyle><color>ff7F7F7F</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="s-fukei"><IconStyle><color>ff2520A4</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
 <Style id="s-sight"><IconStyle><color>ff151823</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
 <Style id="s-food"><IconStyle><color>ff2520A4</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
 <Style id="s-exp"><IconStyle><color>ff2520A4</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
@@ -31,6 +32,12 @@
 住所：仙台市太白区秋保町湯元字上原54-20
 時間：9:00〜16:30／火曜休み。電話 022-398-2673（予約・料金は要確認）
 【駐車場】無料駐車場あり　秋保工芸の里の駐車場（無料と思われる・要確認）</description><styleUrl>#s-plan</styleUrl><Point><coordinates>140.717743,38.219154,0</coordinates></Point></Placemark>
+<Placemark><name>こけしの風景印を集める</name><description>場所：鳴子郵便局（風景印：鳴子ダムと鳴子こけし）
+メモ：鳴子郵便局（鳴子ダムと鳴子こけし）／白石郵便局（伝統こけしと白石城三角櫓）／白石駅前郵便局（温泉郷と蔵王山、こけし）。窓口が開いている平日の時間に行く
+こけし柄の風景印。日本こけし館・カガモクと同じ鳴子エリア。風景印は郵便窓口で、切手を貼ったはがき等に押してもらう（窓口の営業時間内・平日中心）。
+住所：大崎市鳴子温泉新屋敷124-5
+時間：窓口営業時間は要確認（土日休みの可能性大）
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-plan</styleUrl><Point><coordinates>140.717239,38.743698,0</coordinates></Point></Placemark>
 <Placemark><name>準喫茶カガモクに行く</name><description>場所：準喫茶 カガモク
 メモ：こけし喫茶（鳴子温泉・川渡）。シナモンドーナツ。営業日を事前に確認
 店内のあちこちにこけしが隠れているこけし喫茶。揚げたてシナモンドーナツと湯の花ジンジャーレモンが人気。こけし土産も。
@@ -142,6 +149,20 @@
 住所：大崎市古川大奥防３４
 時間：10：00～21：00
 【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshoin</styleUrl><Point><coordinates>140.949829,38.586502,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>風景印（こけし柄）</name>
+<Placemark><name>鳴子郵便局（風景印：鳴子ダムと鳴子こけし）</name><description>こけし柄の風景印。日本こけし館・カガモクと同じ鳴子エリア。風景印は郵便窓口で、切手を貼ったはがき等に押してもらう（窓口の営業時間内・平日中心）。
+住所：大崎市鳴子温泉新屋敷124-5
+時間：窓口営業時間は要確認（土日休みの可能性大）
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-fukei</styleUrl><Point><coordinates>140.717239,38.743698,0</coordinates></Point></Placemark>
+<Placemark><name>白石郵便局（風景印：伝統こけしと白石城三角櫓）</name><description>こけし柄の風景印。白石城のそば。風景印は郵便窓口で、切手を貼ったはがき等に押してもらう（窓口の営業時間内・平日中心）。
+住所：白石市城北町1-25
+時間：窓口営業時間は要確認
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-fukei</styleUrl><Point><coordinates>140.620651,38.005821,0</coordinates></Point></Placemark>
+<Placemark><name>白石駅前郵便局（風景印：温泉郷と蔵王山、こけし）</name><description>こけし柄の風景印。白石郵便局から近いので2局まとめて回れる。風景印は郵便窓口で、切手を貼ったはがき等に押してもらう（窓口の営業時間内・平日中心）。
+住所：白石市沢目15
+時間：窓口営業時間は要確認
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-fukei</styleUrl><Point><coordinates>140.624893,38.003078,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>観光</name>
 <Placemark><name>仙台城跡（青葉城址）</name><description>伊達政宗騎馬像と仙台市街の眺望。夜景もきれい。
