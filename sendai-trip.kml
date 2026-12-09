@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>仙台旅行MAP</name>
+<Style id="s-plan"><IconStyle><color>ff2520A4</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="s-market"><IconStyle><color>ff2520A4</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="s-goshuin"><IconStyle><color>ff151823</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="s-goshoin"><IconStyle><color>ff7F7F7F</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="s-sight"><IconStyle><color>ff151823</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="s-food"><IconStyle><color>ff2520A4</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="s-exp"><IconStyle><color>ff2520A4</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="s-shop"><IconStyle><color>ff7F7F7F</color><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Folder><name>予定</name>
+<Placemark><name>魚市場に行く</name><description>場所：塩釜水産物仲卸市場
+メモ：候補：塩釜仲卸市場／松島さかな市場／杜の市場／仙台朝市／ゆりあげ港朝市（日曜朝）
+マグロで有名な仲卸市場。買った刺身をのせる「マイ海鮮丼」が定番。
+住所：塩竈市新浜町1-20-74
+時間：早朝〜昼過ぎ／水曜休みが多い（要確認）
+【駐車場】無料駐車場あり　無料駐車場あり（大型）。土日は朝から混む</description><styleUrl>#s-plan</styleUrl><Point><coordinates>141.043839,38.326683,0</coordinates></Point></Placemark>
+<Placemark><name>定義で食べ歩き</name><description>場所：定義 門前の食べ歩き
+メモ：三角定義あぶらあげ（定義とうふ店）ほか。参考：YouTube「定義食べ歩き10選」https://www.youtube.com/watch?v=xTVhUwgp7RY　定義如来の御朱印もセットで
+参道に団子・こんにゃく・甘味などの店が並ぶ。動画「定義食べ歩き10選」の店はここで探す。
+住所：仙台市青葉区大倉 定義如来 門前
+【駐車場】無料駐車場あり　定義如来周辺の駐車場</description><styleUrl>#s-plan</styleUrl><Point><coordinates>140.6693,38.3628,0</coordinates></Point></Placemark>
+<Placemark><name>ひょうたん揚げを食べる</name><description>場所：阿部蒲鉾店 本店（ひょうたん揚げ）
+メモ：阿部蒲鉾店 本店（仙台中心部）
+かまぼこを串に2つ刺して揚げた仙台の名物「ひょうたん揚げ」。ケチャップをつけて。
+住所：仙台市青葉区中央2-3-18
+【駐車場】有料駐車場　専用Pなし。一番町・中央周辺のコインパーキング</description><styleUrl>#s-plan</styleUrl><Point><coordinates>140.874954,38.26099,0</coordinates></Point></Placemark>
+<Placemark><name>こけしの絵付け体験</name><description>場所：玩愚庵こけし屋（秋保工芸の里）
+メモ：候補：玩愚庵こけし屋（秋保・仙台から近い）／日本こけし館（鳴子・カガモクとセット）。どちらも予約・料金を事前に電話で確認
+白木のこけしを選んで絵付け体験。普通サイズ(15〜18cm)かミニ(6〜7cm)。秋保温泉のそば。
+住所：仙台市太白区秋保町湯元字上原54-20
+時間：9:00〜16:30／火曜休み。電話 022-398-2673（予約・料金は要確認）
+【駐車場】無料駐車場あり　秋保工芸の里の駐車場（無料と思われる・要確認）</description><styleUrl>#s-plan</styleUrl><Point><coordinates>140.717743,38.219154,0</coordinates></Point></Placemark>
+<Placemark><name>準喫茶カガモクに行く</name><description>場所：準喫茶 カガモク
+メモ：こけし喫茶（鳴子温泉・川渡）。シナモンドーナツ。営業日を事前に確認
+店内のあちこちにこけしが隠れているこけし喫茶。揚げたてシナモンドーナツと湯の花ジンジャーレモンが人気。こけし土産も。
+住所：大崎市鳴子温泉川渡49
+時間：営業日は要確認（電話 070-5540-7150）
+【駐車場】駐車場 要確認　駐車場は要確認。仙台中心部から車で約1時間半</description><styleUrl>#s-plan</styleUrl><Point><coordinates>140.770157,38.727287,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>市場・朝市</name>
+<Placemark><name>塩釜水産物仲卸市場</name><description>マグロで有名な仲卸市場。買った刺身をのせる「マイ海鮮丼」が定番。
+住所：塩竈市新浜町1-20-74
+時間：早朝〜昼過ぎ／水曜休みが多い（要確認）
+【駐車場】無料駐車場あり　無料駐車場あり（大型）。土日は朝から混む</description><styleUrl>#s-market</styleUrl><Point><coordinates>141.043839,38.326683,0</coordinates></Point></Placemark>
+<Placemark><name>仙台朝市</name><description>仙台駅から徒歩5分の市場通り。食べ歩き・コロッケ・海産物。
+住所：仙台市青葉区中央3-8-5
+時間：朝〜夕方／日祝休みの店が多い
+【駐車場】有料駐車場　専用駐車場なし。周辺コインパーキング（駅前で高め）</description><styleUrl>#s-market</styleUrl><Point><coordinates>140.878937,38.258904,0</coordinates></Point></Placemark>
+<Placemark><name>杜の市場（仙台市中央卸売市場 場外）</name><description>中央卸売市場の場外。鮮魚・食堂・寿司。
+住所：仙台市若林区卸町5-2-6
+時間：朝〜昼中心／水曜・日曜休みあり（要確認）
+【駐車場】無料駐車場あり　無料駐車場あり</description><styleUrl>#s-market</styleUrl><Point><coordinates>140.933517,38.255554,0</coordinates></Point></Placemark>
+<Placemark><name>松島さかな市場</name><description>焼き牡蠣・海鮮丼。冬（10〜3月頃）は牡蠣のシーズン。牡蠣グッズ探しにも。
+住所：宮城郡松島町松島字普賢堂4-10
+時間：朝〜夕方
+【駐車場】無料駐車場あり　無料駐車場あり</description><styleUrl>#s-market</styleUrl><Point><coordinates>141.063568,38.372082,0</coordinates></Point></Placemark>
+<Placemark><name>ゆりあげ港朝市</name><description>日曜・祝日の朝だけ開く朝市。海鮮・焼き物・食べ歩き。
+住所：名取市閖上東3-5-1
+時間：日曜・祝日の早朝〜午前
+【駐車場】無料駐車場あり　無料駐車場あり（朝は混む）</description><styleUrl>#s-market</styleUrl><Point><coordinates>140.95343,38.169567,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>御朱印</name>
+<Placemark><name>大崎八幡宮</name><description>国宝の社殿。伊達政宗が造営。
+住所：仙台市青葉区八幡4-6-1
+時間：御朱印 日中（時間は要確認）
+【駐車場】無料駐車場あり　無料駐車場あり</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.845032,38.272675,0</coordinates></Point></Placemark>
+<Placemark><name>仙台東照宮</name><description>徳川家康を祀る。石鳥居・唐門は重要文化財。
+住所：仙台市青葉区東照宮2-1-1
+【駐車場】無料駐車場あり　駐車場あり</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.884949,38.277855,0</coordinates></Point></Placemark>
+<Placemark><name>青葉神社</name><description>伊達政宗を祀る神社。
+住所：仙台市青葉区青葉町7-1
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.862854,38.28252,0</coordinates></Point></Placemark>
+<Placemark><name>輪王寺</name><description>伊達家ゆかりの禅寺。庭園と三重塔。
+住所：仙台市青葉区北山1-14-1
+【駐車場】駐車場 要確認　駐車場あり（要確認）</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.859222,38.283421,0</coordinates></Point></Placemark>
+<Placemark><name>宮城縣護國神社</name><description>仙台城跡の本丸に鎮座。城跡観光とセットで。
+住所：仙台市青葉区川内1 仙台城本丸跡
+【駐車場】有料駐車場　仙台城跡の有料駐車場</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.8558,38.253,0</coordinates></Point></Placemark>
+<Placemark><name>榴岡天満宮</name><description>学問の神様。仙台駅東口から近い。
+住所：仙台市宮城野区榴ケ岡105-3
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.891953,38.261349,0</coordinates></Point></Placemark>
+<Placemark><name>愛宕神社（向山）</name><description>広瀬川を見下ろす高台。干支の守り本尊。
+住所：仙台市太白区向山4-17-1
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.876297,38.245796,0</coordinates></Point></Placemark>
+<Placemark><name>陸奥国分寺薬師堂</name><description>伊達政宗が再建した薬師堂（重要文化財）。
+住所：仙台市若林区木ノ下2-8-9
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.90062,38.25079,0</coordinates></Point></Placemark>
+<Placemark><name>仙台大観音（大観密寺）</name><description>高さ100mの白い大観音。中に入れる。
+住所：仙台市泉区実沢字中山南31-36
+【駐車場】無料駐車場あり　駐車場あり</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.823502,38.299706,0</coordinates></Point></Placemark>
+<Placemark><name>賀茂神社（泉区古内）</name><description>上賀茂・下鴨を勧請した古社。
+住所：仙台市泉区古内字糺1
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.849365,38.320702,0</coordinates></Point></Placemark>
+<Placemark><name>定義如来 西方寺</name><description>山あいの寺。門前の「三角あぶらあげ」が名物。
+住所：仙台市青葉区大倉字上下1
+【駐車場】無料駐車場あり　駐車場あり（門前に有料の民間Pも）</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.669586,38.36235,0</coordinates></Point></Placemark>
+<Placemark><name>秋保神社</name><description>勝負の神様。秋保温泉のそば。
+住所：仙台市太白区秋保町長袋字清水久保1
+【駐車場】無料駐車場あり　駐車場あり</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.668427,38.267185,0</coordinates></Point></Placemark>
+<Placemark><name>鹽竈神社・志波彦神社</name><description>陸奥国一宮。境内に志波彦神社もあり御朱印2種。塩釜市場とセットで。
+住所：塩竈市一森山1-1
+【駐車場】駐車場 要確認　境内近くまで車で上がれる駐車場あり（料金は要確認）。表参道は202段の石段</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>141.013718,38.319618,0</coordinates></Point></Placemark>
+<Placemark><name>陸奥総社宮</name><description>陸奥国の神々を合祀した総社。多賀城跡のすぐ近く。
+住所：多賀城市市川字奏社1
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.99382,38.31152,0</coordinates></Point></Placemark>
+<Placemark><name>瑞巌寺（五大堂）</name><description>国宝の本堂。五大堂の御朱印もここで。
+住所：宮城郡松島町松島字町内91
+【駐車場】有料駐車場　松島海岸の有料駐車場を利用</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>141.059006,38.371414,0</coordinates></Point></Placemark>
+<Placemark><name>円通院</name><description>バラ寺。数珠づくり体験も。
+住所：宮城郡松島町松島字町内67
+【駐車場】有料駐車場　松島海岸の有料駐車場を利用</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>141.0614,38.3716,0</coordinates></Point></Placemark>
+<Placemark><name>竹駒神社</name><description>日本三稲荷のひとつ。仙台空港・閖上方面とセットで。
+住所：岩沼市稲荷町1-1
+【駐車場】無料駐車場あり　無料駐車場あり</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.862061,38.104763,0</coordinates></Point></Placemark>
+<Placemark><name>金蛇水神社</name><description>金運の神社。蛇紋石を財布でなでる。
+住所：岩沼市三色吉字水神7
+【駐車場】無料駐車場あり　無料駐車場あり</description><styleUrl>#s-goshuin</styleUrl><Point><coordinates>140.838562,38.11953,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>御書印</name>
+<Placemark><name>丸善　仙台アエル店</name><description>御書印プロジェクト参加店
+住所：仙台市青葉区中央１－３－１　ＡＥＲ　１Ｆ
+時間：10:00～18:00
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshoin</styleUrl><Point><coordinates>140.881424,38.262653,0</coordinates></Point></Placemark>
+<Placemark><name>仙台政府刊行物センター</name><description>御書印プロジェクト参加店
+住所：仙台市青葉区本町３－５－２２ 宮城県管工事会館１階
+時間：月～金 10:00～16:30（祝日を除く）
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshoin</styleUrl><Point><coordinates>140.874588,38.268963,0</coordinates></Point></Placemark>
+<Placemark><name>BOOK WITH CAFE MARY COLIN</name><description>御書印プロジェクト参加店
+住所：仙台市宮城野区小田原１－９－２８
+時間：11:00～夕方（不定休あり）
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshoin</styleUrl><Point><coordinates>140.892715,38.266811,0</coordinates></Point></Placemark>
+<Placemark><name>ブックスなにわ多賀城店</name><description>御書印プロジェクト参加店
+住所：多賀城市八幡１－２－３４ アクロスプラザ多賀城内
+時間：10：00～22：00
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshoin</styleUrl><Point><coordinates>140.994171,38.284153,0</coordinates></Point></Placemark>
+<Placemark><name>六日町ナマケモノ書店</name><description>御書印プロジェクト参加店
+住所：栗原市栗駒岩ケ崎六日町５６
+時間：金~月 11:00～17:00 ※1/13～2/20まで冬期休業のため一時停止
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshoin</styleUrl><Point><coordinates>140.990402,38.830853,0</coordinates></Point></Placemark>
+<Placemark><name>ブックスなにわ古川店</name><description>御書印プロジェクト参加店
+住所：大崎市古川大奥防３４
+時間：10：00～21：00
+【駐車場】駐車場 要確認　駐車場は要確認</description><styleUrl>#s-goshoin</styleUrl><Point><coordinates>140.949829,38.586502,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>観光</name>
+<Placemark><name>仙台城跡（青葉城址）</name><description>伊達政宗騎馬像と仙台市街の眺望。夜景もきれい。
+住所：仙台市青葉区川内1
+【駐車場】有料駐車場　有料駐車場あり（台数少なめ・休日は待ちあり）</description><styleUrl>#s-sight</styleUrl><Point><coordinates>140.8562,38.2526,0</coordinates></Point></Placemark>
+<Placemark><name>SENDAI光のページェント（定禅寺通）</name><description>12月のケヤキ並木イルミネーション。旅行が12月ならぜひ（開催期間・点灯時間は公式で確認）。
+住所：仙台市青葉区 定禅寺通
+時間：12月・夕方〜夜
+【駐車場】有料駐車場　周辺は大混雑。勾当台公園周辺の有料Pか、離れた所に停めて地下鉄が楽</description><styleUrl>#s-sight</styleUrl><Point><coordinates>140.8705,38.2655,0</coordinates></Point></Placemark>
+<Placemark><name>仙台うみの杜水族館</name><description>三陸の海がテーマの水族館。
+住所：仙台市宮城野区中野4-6
+【駐車場】有料駐車場　有料駐車場あり</description><styleUrl>#s-sight</styleUrl><Point><coordinates>140.9815,38.2685,0</coordinates></Point></Placemark>
+<Placemark><name>瑞鳳殿</name><description>伊達政宗の霊屋。極彩色の桃山建築。
+住所：仙台市青葉区霊屋下23-2
+【駐車場】駐車場 要確認　参拝者用駐車場あり（料金・台数は要確認）</description><styleUrl>#s-sight</styleUrl><Point><coordinates>140.866318,38.250931,0</coordinates></Point></Placemark>
+<Placemark><name>多賀城跡</name><description>古代東北の政庁跡。南門が復元。
+住所：多賀城市市川字城前
+【駐車場】無料駐車場あり　無料駐車場あり</description><styleUrl>#s-sight</styleUrl><Point><coordinates>140.988541,38.305618,0</coordinates></Point></Placemark>
+<Placemark><name>秋保大滝</name><description>日本の滝百選。秋保温泉からさらに奥。冬は路面凍結注意。
+住所：仙台市太白区秋保町馬場字滝原
+【駐車場】無料駐車場あり　無料駐車場あり</description><styleUrl>#s-sight</styleUrl><Point><coordinates>140.564575,38.314266,0</coordinates></Point></Placemark>
+<Placemark><name>松島 五大堂・海岸</name><description>日本三景・松島。遊覧船、福浦橋なども歩いて回れる。
+住所：宮城郡松島町松島字町内111
+【駐車場】有料駐車場　海岸沿いに町営・民間の有料駐車場が多数</description><styleUrl>#s-sight</styleUrl><Point><coordinates>141.0646,38.3698,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>グルメ</name>
+<Placemark><name>仙台駅 牛たん通り・すし通り</name><description>牛たん有名店が並ぶ。ずんだシェイクも駅で。
+住所：仙台市青葉区中央1-1-1 仙台駅3F
+【駐車場】有料駐車場　駅周辺の有料P（エスパル提携など）</description><styleUrl>#s-food</styleUrl><Point><coordinates>140.8822,38.2601,0</coordinates></Point></Placemark>
+<Placemark><name>定義とうふ店（三角定義あぶらあげ）</name><description>定義名物の三角あぶらあげ。七味と醤油で揚げたてを。門前の食べ歩きの定番。
+住所：仙台市青葉区大倉字下道1-2
+時間：日中（夕方早めに閉まる）
+【駐車場】無料駐車場あり　定義如来周辺の駐車場（無料／民間有料あり）</description><styleUrl>#s-food</styleUrl><Point><coordinates>140.669846,38.363586,0</coordinates></Point></Placemark>
+<Placemark><name>定義 門前の食べ歩き</name><description>参道に団子・こんにゃく・甘味などの店が並ぶ。動画「定義食べ歩き10選」の店はここで探す。
+住所：仙台市青葉区大倉 定義如来 門前
+【駐車場】無料駐車場あり　定義如来周辺の駐車場</description><styleUrl>#s-food</styleUrl><Point><coordinates>140.6693,38.3628,0</coordinates></Point></Placemark>
+<Placemark><name>阿部蒲鉾店 本店（ひょうたん揚げ）</name><description>かまぼこを串に2つ刺して揚げた仙台の名物「ひょうたん揚げ」。ケチャップをつけて。
+住所：仙台市青葉区中央2-3-18
+【駐車場】有料駐車場　専用Pなし。一番町・中央周辺のコインパーキング</description><styleUrl>#s-food</styleUrl><Point><coordinates>140.874954,38.26099,0</coordinates></Point></Placemark>
+<Placemark><name>準喫茶 カガモク</name><description>店内のあちこちにこけしが隠れているこけし喫茶。揚げたてシナモンドーナツと湯の花ジンジャーレモンが人気。こけし土産も。
+住所：大崎市鳴子温泉川渡49
+時間：営業日は要確認（電話 070-5540-7150）
+【駐車場】駐車場 要確認　駐車場は要確認。仙台中心部から車で約1時間半</description><styleUrl>#s-food</styleUrl><Point><coordinates>140.770157,38.727287,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>こけし絵付け・体験</name>
+<Placemark><name>玩愚庵こけし屋（秋保工芸の里）</name><description>白木のこけしを選んで絵付け体験。普通サイズ(15〜18cm)かミニ(6〜7cm)。秋保温泉のそば。
+住所：仙台市太白区秋保町湯元字上原54-20
+時間：9:00〜16:30／火曜休み。電話 022-398-2673（予約・料金は要確認）
+【駐車場】無料駐車場あり　秋保工芸の里の駐車場（無料と思われる・要確認）</description><styleUrl>#s-exp</styleUrl><Point><coordinates>140.717743,38.219154,0</coordinates></Point></Placemark>
+<Placemark><name>日本こけし館（鳴子温泉）</name><description>全国の伝統こけしの展示と絵付け体験。カガモクと同じ鳴子エリアなのでセットで。
+住所：大崎市鳴子温泉字尿前74-2
+時間：冬期の営業日・体験時間は要確認
+【駐車場】無料駐車場あり　駐車場あり（要確認）。冬の鳴子は雪道、スタッドレス必須</description><styleUrl>#s-exp</styleUrl><Point><coordinates>140.7021,38.7386,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>お土産</name>
+<Placemark><name>マリンゲート塩釜</name><description>松島遊覧船の発着所。土産店・食事処あり。牡蠣ストラップ探しの候補。
+住所：塩竈市海岸通1-1
+【駐車場】有料駐車場　有料駐車場あり（利用で割引の場合あり）</description><styleUrl>#s-shop</styleUrl><Point><coordinates>141.020065,38.315617,0</coordinates></Point></Placemark>
+</Folder>
+</Document></kml>
